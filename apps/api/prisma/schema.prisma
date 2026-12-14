@@ -1,0 +1,308 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Annexure A.2: multiple restaurant companies in one installation.
+// Every tenant-owned record must be scoped to a company.
+model Company {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  outlets      Outlet[]
+  users        User[]
+  items        Item[]
+  choiceGroups ChoiceGroup[]
+  priceRules   PriceRule[]
+  orders       Order[]
+  importJobs   ImportJob[]
+}
+
+model Outlet {
+  id        String   @id @default(cuid())
+  companyId String
+  name      String   // e.g. Koregaon Park, Baner, Kothrud, Viman Nagar, Aundh
+  code      String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  company    Company     @relation(fields: [companyId], references: [id])
+  users      User[]
+  prices     ItemPrice[]
+  orders     Order[]
+  soldOuts   SoldOut[]
+
+  @@unique([companyId, code])
+}
+
+enum Role {
+  ADMINISTRATOR
+  CAFE_MANAGER
+  CASHIER
+  BARISTA
+  KITCHEN
+  HEAD_BARISTA
+  VIEWER
+}
+
+model User {
+  id           String   @id @default(cuid())
+  companyId    String
+  outletId     String?  // null for cross-outlet roles (Administrator, Head Barista) where applicable
+  name         String
+  email        String
+  passwordHash String
+  role         Role
+  isActive     Boolean  @default(true) // R4: switch off same day
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  company Company @relation(fields: [companyId], references: [id])
+  outlet  Outlet? @relation(fields: [outletId], references: [id])
+
+  @@unique([companyId, email])
+}
+
+enum Station {
+  BAR
+  KITCHEN
+  BAKERY_DISPLAY
+}
+
+model Item {
+  id          String    @id @default(cuid())
+  companyId   String
+  code        String    // CafeTill code (e.g. KC275)
+  name        String
+  category    String?
+  station     Station
+  isActive    Boolean   @default(true) // R10: inactive, stays in past orders
+  seasonalFrom DateTime?
+  seasonalTo   DateTime?
+  allergens   String[]  // R8: dairy, nuts, gluten, egg (normalized)
+  happyHourEligible Boolean @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  company      Company          @relation(fields: [companyId], references: [id])
+  sizes        ItemSize[]
+  choiceGroups ItemChoiceGroup[]
+  orderLines   OrderLine[]
+
+  @@unique([companyId, code])
+}
+
+model ItemSize {
+  id     String @id @default(cuid())
+  itemId String
+  name   String // e.g. Regular, Large
+  isDefault Boolean @default(false)
+
+  item   Item        @relation(fields: [itemId], references: [id])
+  prices ItemPrice[]
+  orderLines OrderLine[]
+
+  @@unique([itemId, name])
+}
+
+// R11: prices set per cafe and per size. Prices exclude GST (business rule 1).
+model ItemPrice {
+  id        String @id @default(cuid())
+  itemSizeId String
+  outletId  String
+  amountPaise Int  // store money as integer paise
+
+  itemSize ItemSize @relation(fields: [itemSizeId], references: [id])
+  outlet   Outlet   @relation(fields: [outletId], references: [id])
+
+  @@unique([itemSizeId, outletId])
+}
+
+enum ChoiceGroupType {
+  REQUIRED_SINGLE // pick exactly one
+  OPTIONAL_SINGLE
+  OPTIONAL_MULTI  // up to maxPicks
+}
+
+model ChoiceGroup {
+  id        String          @id @default(cuid())
+  companyId String
+  name      String          // milk, shots, syrup, sweetness, temperature
+  type      ChoiceGroupType
+  minPicks  Int             @default(0)
+  maxPicks  Int             @default(1)
+  isActive  Boolean         @default(true)
+
+  company Company       @relation(fields: [companyId], references: [id])
+  options ChoiceOption[]
+  items   ItemChoiceGroup[]
+
+  @@unique([companyId, name])
+}
+
+model ChoiceOption {
+  id            String  @id @default(cuid())
+  choiceGroupId String
+  name          String
+  priceDeltaPaise Int   @default(0) // added to size price
+  removesAllergen String? // R8: e.g. "dairy" when option is oat milk
+  isActive      Boolean @default(true)
+
+  choiceGroup ChoiceGroup @relation(fields: [choiceGroupId], references: [id])
+  orderLineChoices OrderLineChoice[]
+  soldOuts SoldOut[]
+
+  @@unique([choiceGroupId, name])
+}
+
+model ItemChoiceGroup {
+  itemId        String
+  choiceGroupId String
+
+  item        Item        @relation(fields: [itemId], references: [id])
+  choiceGroup ChoiceGroup @relation(fields: [choiceGroupId], references: [id])
+
+  @@id([itemId, choiceGroupId])
+}
+
+// R12/R13: timed price rule (happy hour). Price fixed at payment time.
+model PriceRule {
+  id             String   @id @default(cuid())
+  companyId      String
+  name           String
+  percentOff     Int      // e.g. 20
+  daysOfWeek     Int[]    // 1=Mon ... 7=Sun
+  startsAtMinute Int      // minutes since midnight (e.g. 16:00 = 960)
+  endsAtMinute   Int      // inclusive window end boundary handled in logic
+  outletIds      String[] // empty = all outlets (apply exclusions explicitly)
+  excludedOutletIds String[] // e.g. Koregaon Park excluded
+  appliesToHappyHourEligibleOnly Boolean @default(true)
+  isActive       Boolean  @default(true)
+
+  company Company @relation(fields: [companyId], references: [id])
+}
+
+enum OrderSource {
+  COUNTER
+  TABLE_QR
+}
+
+enum PaymentMode {
+  CASH
+  CARD
+  UPI
+  OTHER
+}
+
+enum OrderStatus {
+  PLACED
+  IN_PREP
+  READY
+  COMPLETED
+  CANCELLED
+}
+
+model Order {
+  id          String      @id @default(cuid())
+  companyId   String
+  outletId    String
+  source      OrderSource
+  status      OrderStatus @default(PLACED)
+  guestName   String
+  tableNumber String?
+  paymentMode PaymentMode? // Release 1.0 records how it was paid
+  paidAt      DateTime?    // R13: price fixed when paid
+  subtotalPaise Int
+  discountPaise Int        @default(0)
+  totalPaise    Int
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  company Company    @relation(fields: [companyId], references: [id])
+  outlet  Outlet     @relation(fields: [outletId], references: [id])
+  lines   OrderLine[]
+}
+
+enum OrderLineStatus {
+  WAITING
+  IN_PREP
+  READY
+  CANCELLED
+}
+
+model OrderLine {
+  id         String          @id @default(cuid())
+  orderId    String
+  itemId     String
+  itemSizeId String
+  station    Station
+  status     OrderLineStatus @default(WAITING)
+  quantity   Int             @default(1) // business rule 4: one drink per card; represent as separate lines when needed
+  unitPricePaise Int          // base + choices, after rule, frozen at payment
+  guestName  String           // denormalized for display
+  displayToken String?        // R22: distinguish same first names on pickup screen
+  allergenMarks String[]      // e.g. ["DAIRY_FREE"] derived at order time
+  startedAt  DateTime?
+  readyAt    DateTime?
+  cancelledAt DateTime?
+  cancelReason String?       // R18: reason required when cancelled after start
+
+  order    Order    @relation(fields: [orderId], references: [id])
+  item     Item     @relation(fields: [itemId], references: [id])
+  itemSize ItemSize @relation(fields: [itemSizeId], references: [id])
+  choices  OrderLineChoice[]
+}
+
+model OrderLineChoice {
+  id            String @id @default(cuid())
+  orderLineId   String
+  choiceOptionId String
+  nameSnapshot  String
+  priceDeltaPaiseSnapshot Int
+
+  orderLine    OrderLine    @relation(fields: [orderLineId], references: [id])
+  choiceOption ChoiceOption @relation(fields: [choiceOptionId], references: [id])
+}
+
+// R25/R26: sold out by cafe, by item or by one choice.
+model SoldOut {
+  id             String   @id @default(cuid())
+  outletId       String
+  itemId         String?
+  choiceOptionId String?
+  createdAt      DateTime @default(now())
+
+  outlet       Outlet        @relation(fields: [outletId], references: [id])
+  choiceOption ChoiceOption? @relation(fields: [choiceOptionId], references: [id])
+
+  @@index([outletId])
+}
+
+// R29-R31: menu import as background job with row-by-row report.
+enum ImportStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+model ImportJob {
+  id        String       @id @default(cuid())
+  companyId String
+  type      String       // e.g. MENU_ITEMS_MODIFIERS
+  status    ImportStatus @default(PENDING)
+  fileName  String
+  startedAt DateTime?
+  finishedAt DateTime?
+  summary   Json?        // totals: loaded/corrected/left out; 83 item rows, 420 choice rows
+  report    Json?        // row-by-row report
+
+  company Company @relation(fields: [companyId], references: [id])
+}

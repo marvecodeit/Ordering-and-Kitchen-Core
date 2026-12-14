@@ -1,0 +1,8 @@
+{
+  "checks": [
+    {
+      "name": "test",
+      "command": "npm run test --workspaces --if-present"
+    }
+  ]
+}
