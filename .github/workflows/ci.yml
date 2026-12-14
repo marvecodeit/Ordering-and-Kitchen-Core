@@ -6,31 +6,21 @@ on:
     branches: [main]
 
 jobs:
-  api:
+  ci:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: apps/api
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm install
-      - run: npx prisma generate
-      - run: npm run build
-      - run: npm test
 
-  web:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: apps/web
-    steps:
-      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
-      - run: npm run build
-      - run: npm test
+          cache: pnpm
+
+      - run: pnpm install
+      - run: pnpm --filter @tableturn/api exec prisma generate
+      - run: pnpm build
+      - run: pnpm test

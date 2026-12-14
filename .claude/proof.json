@@ -2,7 +2,7 @@
   "checks": [
     {
       "name": "test",
-      "command": "npm run test --workspaces --if-present"
+      "command": "pnpm -r --if-present run test"
     }
   ]
 }
