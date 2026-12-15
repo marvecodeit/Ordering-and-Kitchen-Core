@@ -10,6 +10,10 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+>>>>>>> d85076634c1b512cfbebc445691ca43ac5848928
 =======
       - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
 >>>>>>> d85076634c1b512cfbebc445691ca43ac5848928
@@ -24,7 +28,12 @@ services:
   api:
     build:
 <<<<<<< HEAD
+<<<<<<< HEAD
       context: ./apps/api
+=======
+      context: .
+      dockerfile: apps/api/Dockerfile
+>>>>>>> d85076634c1b512cfbebc445691ca43ac5848928
 =======
       context: .
       dockerfile: apps/api/Dockerfile
@@ -40,7 +49,12 @@ services:
   web:
     build:
 <<<<<<< HEAD
+<<<<<<< HEAD
       context: ./apps/web
+=======
+      context: .
+      dockerfile: apps/web/Dockerfile
+>>>>>>> d85076634c1b512cfbebc445691ca43ac5848928
 =======
       context: .
       dockerfile: apps/web/Dockerfile

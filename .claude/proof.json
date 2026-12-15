@@ -3,7 +3,11 @@
     {
       "name": "test",
 <<<<<<< HEAD
+<<<<<<< HEAD
       "command": "npm run test --workspaces --if-present"
+=======
+      "command": "pnpm -r --if-present run test"
+>>>>>>> d85076634c1b512cfbebc445691ca43ac5848928
 =======
       "command": "pnpm -r --if-present run test"
 >>>>>>> d85076634c1b512cfbebc445691ca43ac5848928
