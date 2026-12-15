@@ -6,6 +6,7 @@ on:
     branches: [main]
 
 jobs:
+<<<<<<< HEAD
   api:
     runs-on: ubuntu-latest
     defaults:
@@ -34,3 +35,23 @@ jobs:
       - run: npm install
       - run: npm run build
       - run: npm test
+=======
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install
+      - run: pnpm --filter @tableturn/api exec prisma generate
+      - run: pnpm build
+      - run: pnpm test
+>>>>>>> d85076634c1b512cfbebc445691ca43ac5848928
