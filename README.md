@@ -6,7 +6,7 @@ Cafe ordering and bar display system for Kettle & Crumb Cafes LLP (Pune). Releas
 
 - Client: Kettle & Crumb Cafes LLP (5 cafes: KP, Baner, Kothrud, Viman Nagar, Aundh)
 - Goal: reliable counter/table ordering, live bar/kitchen/pickup screens, server-side pricing, menu import, and day summaries.
-- Docs: see [`docs/README.md`](./docs/README.md)
+- Docs: see [`docs`](./docs/README.md)
 
 ## Features
 
