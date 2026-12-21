@@ -8,7 +8,8 @@ export class AuthController {
 
   // POST /api/v1/auth/login
   @Post("login")
-  login(@Body() _dto: LoginDto) {
-    return this.authService.login();
+  async login(@Body() dto: LoginDto) {
+    const accessToken = await this.authService.login(dto);
+    return { accessToken };
   }
 }

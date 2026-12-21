@@ -9,14 +9,7 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
       - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
->>>>>>> d85076634c1b512cfbebc445691ca43ac5848928
-=======
-      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
->>>>>>> d85076634c1b512cfbebc445691ca43ac5848928
 
   redis:
     image: redis:7-alpine
@@ -27,17 +20,8 @@ services:
 
   api:
     build:
-<<<<<<< HEAD
-<<<<<<< HEAD
-      context: ./apps/api
-=======
       context: .
       dockerfile: apps/api/Dockerfile
->>>>>>> d85076634c1b512cfbebc445691ca43ac5848928
-=======
-      context: .
-      dockerfile: apps/api/Dockerfile
->>>>>>> d85076634c1b512cfbebc445691ca43ac5848928
     env_file:
       - .env
     ports:
@@ -48,17 +32,8 @@ services:
 
   web:
     build:
-<<<<<<< HEAD
-<<<<<<< HEAD
-      context: ./apps/web
-=======
       context: .
       dockerfile: apps/web/Dockerfile
->>>>>>> d85076634c1b512cfbebc445691ca43ac5848928
-=======
-      context: .
-      dockerfile: apps/web/Dockerfile
->>>>>>> d85076634c1b512cfbebc445691ca43ac5848928
     env_file:
       - .env
     ports:

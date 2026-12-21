@@ -7,6 +7,7 @@ import { KitchenModule } from "./modules/kitchen/kitchen.module";
 import { MenuModule } from "./modules/menu/menu.module";
 import { OrdersModule } from "./modules/orders/orders.module";
 import { ReportsModule } from "./modules/reports/reports.module";
+import { UsersModule } from "./users/users.module";
 import { PrismaModule } from "./prisma/prisma.module";
 
 @Module({
@@ -20,6 +21,7 @@ import { PrismaModule } from "./prisma/prisma.module";
     KitchenModule,
     ImportsModule,
     ReportsModule,
+    UsersModule,
   ],
 })
 export class AppModule {}

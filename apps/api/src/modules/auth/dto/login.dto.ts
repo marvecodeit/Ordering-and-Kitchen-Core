@@ -4,7 +4,12 @@ export class LoginDto {
   @IsEmail()
   email!: string;
 
+
   @IsString()
   @MinLength(1)
-  password!: string;
+  companyId!: string;
+
+  @IsString()
+  @MinLength(1)
+  passwordhash!: string;
 }
