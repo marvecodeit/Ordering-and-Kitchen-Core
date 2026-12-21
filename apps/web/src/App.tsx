@@ -1,14 +1,41 @@
+import { useEffect, useState } from "react";
+import { AuthProvider, useAuth } from "./auth/AuthContext";
+import { HomePage } from "./pages/HomePage";
+import { SignInPage } from "./pages/SignInPage";
+import { SignInMode } from "./types";
+
+const modeFromHash = (): SignInMode =>
+  window.location.hash === "#station" ? "station" : "staff";
+
+function Shell() {
+  const { session } = useAuth();
+  const [mode, setMode] = useState<SignInMode>(modeFromHash);
+
+  // A bar or kitchen screen can bookmark #station and open straight to it.
+  useEffect(() => {
+    const onHashChange = () => setMode(modeFromHash());
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  if (session) return <HomePage />;
+
+  return (
+    <SignInPage
+      key={mode}
+      mode={mode}
+      onModeChange={(next) => {
+        window.location.hash = next;
+        setMode(next);
+      }}
+    />
+  );
+}
+
 export function App() {
   return (
-    <main style={{ fontFamily: "system-ui, sans-serif", padding: 24 }}>
-      <h1>TableTurn</h1>
-      <p>Cafe ordering and bar display system (Release 1.0) — scaffold.</p>
-      <ul>
-        <li>Counter / table-QR ordering</li>
-        <li>Bar / kitchen / pickup screens</li>
-        <li>Menu, prices, happy hour, sold-out control</li>
-        <li>Day summaries and menu import</li>
-      </ul>
-    </main>
+    <AuthProvider>
+      <Shell />
+    </AuthProvider>
   );
 }

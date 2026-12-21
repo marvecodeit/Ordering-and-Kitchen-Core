@@ -2,22 +2,10 @@
   "name": "tableturn",
   "private": true,
   "version": "0.1.0",
-<<<<<<< HEAD
-<<<<<<< HEAD
   "workspaces": [
     "apps/*",
     "packages/*"
   ],
-  "scripts": {
-    "dev": "npm run dev --workspaces --if-present",
-    "dev:api": "npm run dev --workspace @tableturn/api",
-    "dev:web": "npm run dev --workspace @tableturn/web",
-    "build": "npm run build --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present",
-    "lint": "npm run lint --workspaces --if-present"
-=======
-=======
->>>>>>> d85076634c1b512cfbebc445691ca43ac5848928
   "packageManager": "pnpm@10.0.0",
   "scripts": {
     "dev": "turbo dev",
@@ -29,9 +17,5 @@
   },
   "devDependencies": {
     "turbo": "^2.3.3"
-<<<<<<< HEAD
->>>>>>> d85076634c1b512cfbebc445691ca43ac5848928
-=======
->>>>>>> d85076634c1b512cfbebc445691ca43ac5848928
   }
 }
