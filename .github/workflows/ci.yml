@@ -6,8 +6,7 @@ on:
     branches: [main]
 
 jobs:
-<<<<<<< HEAD
-<<<<<<< HEAD
+
   api:
     runs-on: ubuntu-latest
     defaults:
@@ -36,9 +35,7 @@ jobs:
       - run: npm install
       - run: npm run build
       - run: npm test
-=======
-=======
->>>>>>> d85076634c1b512cfbebc445691ca43ac5848928
+
   ci:
     runs-on: ubuntu-latest
     steps:
@@ -57,7 +54,4 @@ jobs:
       - run: pnpm --filter @tableturn/api exec prisma generate
       - run: pnpm build
       - run: pnpm test
-<<<<<<< HEAD
->>>>>>> d85076634c1b512cfbebc445691ca43ac5848928
-=======
->>>>>>> d85076634c1b512cfbebc445691ca43ac5848928
+
