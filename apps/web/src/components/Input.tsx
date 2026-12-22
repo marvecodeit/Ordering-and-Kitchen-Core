@@ -1,22 +1,16 @@
 import { useId, useState } from "react";
 import type { InputHTMLAttributes, Ref } from "react";
-import { Eye, EyeOff } from "lucide-react";
+import { PasswordToggle } from "./PasswordToggle";
 
-type InputType = "username" | "password";
-
-interface InputProps extends Omit<
-  InputHTMLAttributes<HTMLInputElement>,
-  "type"
-> {
+interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
-  type?: InputType;
   error?: string;
   ref?: Ref<HTMLInputElement>;
 }
 
 export function Input({
   label,
-  type = "username",
+  type = "text",
   error,
   id,
   className = "",
@@ -25,13 +19,14 @@ export function Input({
   ...props
 }: InputProps) {
   const [showPassword, setShowPassword] = useState(false);
-  const generatedId = useId();
+  const [hasInteracted, setHasInteracted] = useState(false);
 
+  const generatedId = useId();
   const inputId = id ?? generatedId;
 
   const isPassword = type === "password";
 
-  const inputType = isPassword ? (showPassword ? "text" : "password") : "text";
+  const inputType = isPassword && showPassword ? "text" : type;
 
   return (
     <div className={`mb-5 font-inter ${className} `}>
@@ -53,16 +48,19 @@ export function Input({
         />
 
         {isPassword && (
-          <button
-            type="button"
-            className="absolute right-1.5 top-2.5 flex min-h-10 min-w-16 items-center justify-center text-plum-700 bg-transparent border-none cursor-pointer"
-            onClick={() => setShowPassword((prev) => !prev)}
-            aria-label={showPassword ? "Hide password" : "Show password"}
-            aria-pressed={showPassword}
+          <PasswordToggle
+            visible={showPassword}
+            onToggle={() => {
+              setShowPassword((prev) => !prev);
+              setHasInteracted(true);
+            }}
+            onBlur={() => {
+              setShowPassword(false);
+              setHasInteracted(false);
+            }}
             disabled={props.disabled}
-          >
-            {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-          </button>
+            hasInteract={hasInteracted}
+          />
         )}
       </div>
 

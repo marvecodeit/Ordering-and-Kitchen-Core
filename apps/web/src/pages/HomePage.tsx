@@ -1,18 +1,14 @@
 import { useAuth } from "../auth/AuthContext";
 import { Button } from "../components/Button";
+import { DetailRow } from "../components/DetailRow";
+import { formatDateTime } from "../utils/date";
 
 export function HomePage() {
   const { session, signOut } = useAuth();
   if (!session) return null;
 
   const { user, expiresAt } = session;
-  const ends = new Intl.DateTimeFormat("en-IN", {
-    weekday: "short",
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: true,
-    timeZone: "Asia/Kolkata",
-  }).format(new Date());
+  const ends = formatDateTime(expiresAt);
 
   const rows: [string, string][] = [
     ["Role", user.role || "Not set"],
@@ -35,13 +31,7 @@ export function HomePage() {
 
         <dl className="mb-7 border-t-2 border-line ">
           {rows.map(([term, value]) => (
-            <div
-              key={term}
-              className="flex justify-between gap-4 py-3 border-b-2 border-line text-sm md:text-base "
-            >
-              <dt className="text-ink-soft ">{term}</dt>
-              <dd className="text-right font-semibold ">{value}</dd>
-            </div>
+            <DetailRow key={term} label={term} value={value} />
           ))}
         </dl>
 
