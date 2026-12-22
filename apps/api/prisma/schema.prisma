@@ -191,7 +191,9 @@ model PriceRule {
 
 enum OrderSource {
   COUNTER
+  CAPTAIN
   TABLE_QR
+  ORDER_DESK
 }
 
 enum PaymentMode {
@@ -202,6 +204,7 @@ enum PaymentMode {
 }
 
 enum OrderStatus {
+  AWAITING_PAYMENT // D10: table-QR order is paid before it reaches the bar
   PLACED
   IN_PREP
   READY
@@ -221,6 +224,7 @@ model Order {
   paidAt      DateTime?    // R13: price fixed when paid
   subtotalPaise Int
   discountPaise Int        @default(0)
+  gstPaise      Int        @default(0) // BRD rule 1: 5% GST added on the bill
   totalPaise    Int
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
