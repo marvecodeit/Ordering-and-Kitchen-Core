@@ -9,67 +9,88 @@ import {
 } from "react";
 import { Session, SignInMode } from "../types";
 import { login } from "../api/auth";
+import {
+  readSignInMode,
+  readStoredSession,
+  storeSession,
+  storeSignInMode,
+} from "../utils/sessionStorage";
 
-const STORAGE_KEY = "tableturn.session";
 const MAX_TIMER_MS = 2_147_483_647; // The Timer session - subject to change
 
 interface AuthValue {
   session: Session | null;
   /** a message to show on the sign-in screen, such as "session ended" */
   notice: string | null;
+  lastMode: SignInMode;
+
   signIn: (
     loginId: string,
     password: string,
     mode: SignInMode,
   ) => Promise<void>;
+
   signOut: () => void;
 }
 
 const AuthContext = createContext<AuthValue | null>(null);
 
-function readStored(): Session | null {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    const stored = JSON.parse(raw) as Session;
-    return new Date(stored.expiresAt).getTime() > Date.now() ? stored : null;
-  } catch {
-    return null;
-  }
-}
-
-function store(session: Session | null) {
-  try {
-    if (session) localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
-    else localStorage.removeItem(STORAGE_KEY);
-  } catch {
-    /* storage unavailable: the session lasts until the page closes */
-  }
-}
-
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [session, setSession] = useState<Session | null>(readStored);
+  const [session, setSession] = useState<Session | null>(readStoredSession);
   const [notice, setNotice] = useState<string | null>(null);
+  const [lastMode, setLastMode] = useState<SignInMode>(() =>
+    session ? (session.user.station ? "station" : "staff") : readSignInMode(),
+  );
+
+  const clearSession = useCallback((message: string | null = null) => {
+    storeSession(null);
+    setSession(null);
+    setNotice(message);
+  }, []);
 
   // End the session on its own when it runs out.
   useEffect(() => {
     if (!session) return;
-    const wait = new Date(session.expiresAt).getTime() - Date.now();
-    const timer = window.setTimeout(
-      () => {
-        store(null);
-        setSession(null);
-        setNotice("Your session has ended. Sign in again");
-      },
-      Math.min(Math.max(wait, 0), MAX_TIMER_MS),
-    );
-    return () => window.clearTimeout(timer);
-  }, [session]);
+    let timer: number;
+
+    function checkExpiration() {
+      window.clearTimeout(timer);
+
+      const remaining = new Date(session!.expiresAt).getTime() - Date.now();
+
+      if (!Number.isFinite(remaining) || remaining <= 0) {
+        clearSession("Your Session has ended. Sign in again.");
+        return;
+      }
+
+      timer = window.setTimeout(
+        checkExpiration,
+        Math.min(remaining, MAX_TIMER_MS),
+      );
+    }
+
+    checkExpiration();
+
+    window.addEventListener("focus", checkExpiration);
+
+    document.addEventListener("visibilitychange", checkExpiration);
+
+    return () => {
+      window.clearTimeout(timer);
+
+      window.removeEventListener("focus", checkExpiration);
+
+      document.removeEventListener("visibilitychange", checkExpiration);
+    };
+  }, [session, clearSession]);
 
   const signIn = useCallback(
     async (loginId: string, password: string, mode: SignInMode) => {
       const next = await login(loginId, password, mode);
-      store(next);
+      storeSession(next);
+      storeSignInMode(mode);
+
+      setLastMode(mode);
       setSession(next);
       setNotice(null);
     },
@@ -77,14 +98,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const signOut = useCallback(() => {
-    store(null);
-    setSession(null);
-    setNotice(null);
-  }, []);
+    clearSession();
+  }, [clearSession]);
 
   const value = useMemo(
-    () => ({ session, notice, signIn, signOut }),
-    [session, notice, signIn, signOut],
+    () => ({ session, notice, lastMode, signIn, signOut }),
+    [session, notice, lastMode, signIn, signOut],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
