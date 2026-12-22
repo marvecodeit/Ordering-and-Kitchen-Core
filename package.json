@@ -8,7 +8,7 @@
     "dev:api": "pnpm --filter @tableturn/api dev",
     "dev:web": "pnpm --filter @tableturn/web dev",
     "build": "turbo build",
-    "db:init":"bash ./scripts/db-init.sh",
+    "db:init": "bash ./scripts/db-init.sh",
     "test": "turbo test",
     "lint": "turbo lint",
     "postinstall": "prisma skills sync || exit 0"

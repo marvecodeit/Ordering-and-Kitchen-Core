@@ -1,0 +1,37 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --color-plum-900: #3b1d2f;
+  --color-plum-700: #572a47;
+  --color-plum-600: #6b3558;
+  --color-cream-50: #fbf7ef;
+  --color-cream-100: #f4ecdd;
+  --color-line: #85707e;
+  --color-ink: #2a1b25;
+  --color-ink-soft: #5d4a56;
+  --color-danger: #8f1a1a;
+  --color-danger-bg: #fbe8e5;
+  --color-notice-bg: #ece3ee;
+
+  --font-playfair: "Playfair Display", Palatino, Georgia, serif;
+  --font-inter: "Inter", sans-serif;
+
+  /* Tablet and desktop: the side panel appears from 864px up. */
+  --breakpoint-tab: 54rem;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100vh;
+  }
+
+  body {
+    background-color: var(--color-cream-100);
+    color: var(--color-ink);
+    line-height: 1.5;
+  }
+}
