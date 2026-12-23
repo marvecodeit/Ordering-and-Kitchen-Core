@@ -86,7 +86,7 @@ Note: on 2026-12-18 the client wrote that section 14 and the decision log cover 
 | 16  | How do coffees used from 1 to 12 January reach TableTurn on release day? (see A28)                                                                                                                                            | AJ     | 2026-12-24                 | Open                                           |
 | 17  | Approve the list of espresso-based items eligible for the subscription.                                                                                                                                                       | AJ, SS | Before build               | Open                                           |
 | 18  | Is the guest's name needed? (see A29)                                                                                                                                                                                         | AJ     | 2026-12-24                 | Open                                           |
-| 19  | Approve the consent line and retention rule (v0.3, section 19), and name the contact for data requests.                                                                                                                       | AJ     | 2026-12-24                 | Open                                           |
+| 19  | Approve the consent line and retention rule (v0.2, section 19), and name the contact for data requests.                                                                                                                       | AJ     | 2026-12-24                 | Open                                           |
 
 ## Closed points
 
