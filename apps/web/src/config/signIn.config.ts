@@ -1,4 +1,4 @@
-import { SignInErrorKind } from "../api/auth";
+import { SignInErrorKind } from "../auth/auth.errors";
 import { SignInMode } from "../types";
 
 interface SignInCopy {

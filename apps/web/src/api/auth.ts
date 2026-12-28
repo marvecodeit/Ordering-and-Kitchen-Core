@@ -1,6 +1,5 @@
 import { SignInError } from "../auth/auth.errors";
 import { Session, SignInMode } from "../types";
-import { nextFiveAmIst } from "../utils/date";
 
 const USE_MOCK =
   import.meta.env.DEV && import.meta.env.VITE_USE_MOCK_AUTH === "true";

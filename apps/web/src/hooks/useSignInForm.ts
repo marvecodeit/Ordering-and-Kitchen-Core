@@ -1,7 +1,7 @@
 import { FormEvent, useRef, useState } from "react";
 import { useAuth } from "../auth/AuthContext";
 import type { SignInMode } from "../types";
-import { SignInError, SignInErrorKind } from "../api/auth";
+import { SignInError, SignInErrorKind } from "../auth/auth.errors";
 
 interface FieldErrors {
   loginId?: string;

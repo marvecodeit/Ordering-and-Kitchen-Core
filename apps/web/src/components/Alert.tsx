@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 
-type AlertVariant = "error" | "info" | "success";
+type AlertVariant = "error" | "info";
 
 interface AlertProps {
   children: ReactNode;
@@ -9,9 +9,8 @@ interface AlertProps {
 }
 
 const variants: Record<AlertVariant, string> = {
-  error: "border-danger bg-danger-bg text-danger",
-  info: "border-blue-300 bg-blue-50 text-blue-800  ",
-  success: "border-green-300 bg-green-50 text-green-800",
+  error: "bg-danger-bg border-danger text-danger",
+  info: "bg-notice-bg border-plum-600 text-plum-900  ",
 };
 
 export function Alert({
@@ -22,7 +21,7 @@ export function Alert({
   return (
     <div
       role={variant === "error" ? "alert" : "status"}
-      className={`rounded-lg border-2 px-3.5 py-3 font-medium ${variants[variant]} ${className} `}
+      className={`rounded-md border px-3.5 py-3 text-sm font-medium leading-relaxed ${variants[variant]} ${className} `}
     >
       {children}{" "}
     </div>
