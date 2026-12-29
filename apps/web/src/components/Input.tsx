@@ -1,23 +1,16 @@
-import { useId, useState } from "react";
+import { forwardRef, useId, useState } from "react";
 import type { InputHTMLAttributes, Ref } from "react";
 import { PasswordToggle } from "./PasswordToggle";
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
   error?: string;
-  ref?: Ref<HTMLInputElement>;
 }
 
-export function Input({
-  label,
-  type = "text",
-  error,
-  id,
-  className = "",
-  autoComplete,
+export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
+  { label, type = "text", error, id, className = "", autoComplete, ...props },
   ref,
-  ...props
-}: InputProps) {
+) {
   const [showPassword, setShowPassword] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
 
@@ -38,6 +31,7 @@ export function Input({
       </label>
       <div className="relative ">
         <input
+          {...props}
           ref={ref}
           id={inputId}
           type={inputType}
@@ -47,7 +41,6 @@ export function Input({
           }
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${inputId}-error` : undefined}
-          {...props}
         />
 
         {isPassword && (
@@ -74,4 +67,4 @@ export function Input({
       )}
     </div>
   );
-}
+});

@@ -1,9 +1,14 @@
 import { SignInError } from "../auth/auth.errors";
+import { mockLogin } from "../mocks/auth.mock";
 import { Session, SignInMode } from "../types";
 
 const USE_MOCK =
   import.meta.env.DEV && import.meta.env.VITE_USE_MOCK_AUTH === "true";
 const API_BASE: string = import.meta.env.VITE_API_URL ?? "";
+
+// console.log("Mock environment:", import.meta.env.VITE_USE_MOCK_AUTH);
+// console.log("Mock enabled:", USE_MOCK);
+// console.log("API Base:", API_BASE);
 
 /**
  * Staff and station screens call the same address: POST /api/v1/auth/login.
@@ -16,7 +21,7 @@ export async function login(
   mode: SignInMode,
 ): Promise<Session> {
   const session = USE_MOCK
-    ? await (await import("../mocks/auth.mock")).mockLogin(loginId, password)
+    ? await mockLogin(loginId, password)
     : await apiLogin(loginId, password);
 
   if (mode === "staff" && session.user.station) {

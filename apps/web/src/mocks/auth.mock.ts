@@ -4,14 +4,10 @@
 /* ------------------------------------------------------------------ */
 
 import { SignInError } from "../auth/auth.errors";
-import { Session } from "../types";
+import { Session, SessionUser } from "../types";
 import { nextFiveAmIst } from "../utils/date";
 
-interface MockUser {
-  name: string;
-  role: string;
-  cafe: string | null;
-  station: string | null;
+interface MockUser extends SessionUser {
   active: boolean;
 }
 
@@ -28,6 +24,21 @@ const MOCK_USERS: Record<string, MockUser> = {
   "admin.joshi": {
     name: "Aditi Joshi",
     role: "Administrator",
+    cafe: null,
+    station: null,
+    active: true,
+  },
+  "kp.manager": {
+    name: "Riya Patil",
+    role: "Cafe Manager",
+    cafe: "Koregaon Park",
+    station: null,
+    active: true,
+  },
+
+  "head.shaikh": {
+    name: "Mr. Shaikh",
+    role: "Head Barista",
     cafe: null,
     station: null,
     active: true,

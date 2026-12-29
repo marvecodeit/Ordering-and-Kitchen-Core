@@ -1,8 +1,6 @@
-import { useEffect, useState } from "react";
-import { AuthProvider, useAuth } from "./auth/AuthContext";
+import { AuthProvider } from "./auth/AuthContext";
 import { HomePage } from "./pages/HomePage";
 import { SignInPage } from "./pages/SignInPage";
-import { SignInMode } from "./types";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { PublicRoute } from "./auth/PublicRoute";
 import { ProtectedRoute } from "./auth/ProtectedRoute";
