@@ -3,35 +3,37 @@
 @import "tailwindcss";
 
 @theme {
+  /* Brand Colors */
   --color-plum-900: #3b1d2f;
   --color-plum-700: #572a47;
   --color-plum-600: #6b3558;
+
+  /* Background Colors */
   --color-cream-50: #fbf7ef;
   --color-cream-100: #f4ecdd;
-  --color-line: #85707e;
+
+  /* Text colours */
   --color-ink: #2a1b25;
   --color-ink-soft: #5d4a56;
+
+  /* Utility colours */
+  --color-line: #85707e;
   --color-danger: #8f1a1a;
   --color-danger-bg: #fbe8e5;
   --color-notice-bg: #ece3ee;
 
+  /* Typography */
   --font-playfair: "Playfair Display", Palatino, Georgia, serif;
   --font-inter: "Inter", sans-serif;
-
-  /* Tablet and desktop: the side panel appears from 864px up. */
-  --breakpoint-tab: 54rem;
 }
 
 @layer base {
-  html,
-  body,
-  #root {
-    min-height: 100vh;
+  body {
+    @apply m-0 bg-cream-50 font-inter text-ink antialiased;
   }
 
-  body {
-    background-color: var(--color-cream-100);
-    color: var(--color-ink);
-    line-height: 1.5;
+  button,
+  input {
+    font: inherit;
   }
 }

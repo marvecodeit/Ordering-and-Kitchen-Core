@@ -5,7 +5,8 @@ import { SIGN_IN_COPY, SIGN_IN_MESSAGES } from "../config/signIn.config";
 import { useSignInForm } from "../hooks/useSignInForm";
 import { AuthLayout } from "../layouts/AuthLayout";
 import { Alert } from "../components/Alert";
-import { Link } from "react-router-dom";
+import { FormHeader } from "../components/FormHeader";
+import { TextLink } from "../components/TextLink";
 
 interface Props {
   mode: SignInMode;
@@ -29,20 +30,24 @@ export function SignInPage({ mode }: Props) {
   } = useSignInForm(mode);
 
   return (
-    <AuthLayout headline={copy.headline}>
+    <AuthLayout headline={copy.headline} mode={mode}>
       <form
-        className="form"
+        className="w-full max-w-xl py-10 "
         onSubmit={handleSubmit}
         noValidate
         aria-busy={busy}
       >
-        <p className="user__tag">{mode === "station" ? "Station" : "Staff"}</p>
-        <h1 className="form__title">{copy.title}</h1>
-        <p className="form_hint">{copy.hint}</p>
+        {/* Form header */}
+        <FormHeader
+          badge={mode === "station" ? "Station" : "Staff"}
+          title={copy.title}
+          description={copy.hint}
+        />
 
+        {/* Form feedback */}
         {notice && !error && (
           <Alert variant="info" className="mb-5">
-            {notice}{" "}
+            {notice}
           </Alert>
         )}
 
@@ -83,14 +88,14 @@ export function SignInPage({ mode }: Props) {
         <Button type="submit" isLoading={busy} loadingText="Signing in...">
           Sign in
         </Button>
-        <p className="form__switch">
+
+        {/* Switch between sign-in modes */}
+        <p className="mt-6 text-center text-xs leading-relaxed text-ink-soft md:text-sm ">
           {copy.switchText}{" "}
           {busy ? (
             <span className="opacity-60">{copy.switchLink} </span>
           ) : (
-            <Link to={`/signin/${copy.other}`} className="">
-              {copy.switchLink}{" "}
-            </Link>
+            <TextLink to={`/signin/${copy.other}`}>{copy.switchLink}</TextLink>
           )}
         </p>
       </form>

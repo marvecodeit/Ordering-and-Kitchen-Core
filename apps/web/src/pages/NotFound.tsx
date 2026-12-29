@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
+import { TextLink } from "../components/TextLink";
 
 export function NotFoundPage() {
   const { session, lastMode } = useAuth();
@@ -15,12 +15,9 @@ export function NotFoundPage() {
           The page you are looking for does not exist.
         </p>
 
-        <Link
-          to={session ? "/dashboard" : `/signin/${lastMode}`}
-          className="text-plum-700 font-semibold underline"
-        >
+        <TextLink to={session ? "/dashboard" : `/signin/${lastMode}`}>
           Return to TableTurn
-        </Link>
+        </TextLink>
       </div>
     </main>
   );

@@ -18,7 +18,7 @@ export function PasswordToggle({
   return (
     <button
       type="button"
-      className="absolute right-1.5 top-2.5 flex min-h-10 min-w-16 items-center justify-center text-plum-700 bg-transparent border-none cursor-pointer"
+      className="absolute right-2 top-1/2 -translate-y-1/2 flex min-h-10 min-w-12 items-center justify-center rounded-md bg-transparent text-plum-700 cursor-pointer transition-colors duration-200 hover:bg-plum-700/5 focus-visible:outline-2 focus-visible:outline-plum-600 disabled:cursor-not-allowed disabled:opacity-50 "
       onClick={onToggle}
       onBlur={onBlur}
       aria-label={visible ? "Hide password" : "Show password"}

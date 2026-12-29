@@ -1,0 +1,50 @@
+interface WorkspaceCardProps {
+  number?: string;
+  title: string;
+  description?: string;
+  status?: string;
+}
+
+export function WorkspaceCard({
+  number = "01",
+  title,
+  description = "Coming in a later slice",
+  status = "Upcoming",
+}: WorkspaceCardProps) {
+  return (
+    <article
+      className="
+        flex items-center gap-4 rounded-md
+        border border-line/20 bg-cream-50
+        p-4 md:gap-6 md:p-6
+      "
+    >
+      <div
+        className="
+          grid size-12 shrink-0 place-items-center
+          rounded-sm bg-notice-bg
+          font-playfair text-lg text-plum-700
+          md:size-16 md:text-xl
+        "
+      >
+        {number}
+      </div>
+
+      <div className="min-w-0 flex-1">
+        <h3 className="font-playfair text-lg text-ink md:text-2xl">{title}</h3>
+
+        <p className="mt-1 text-xs text-ink-soft md:text-sm">{description}</p>
+      </div>
+
+      <span
+        className="
+          hidden text-[10px] font-medium
+          uppercase tracking-widest
+          text-ink-soft md:block
+        "
+      >
+        {status}
+      </span>
+    </article>
+  );
+}
