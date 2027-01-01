@@ -29,6 +29,6 @@ export const MOCK_CAFES: Cafe[] = [
     id: "aundh",
     name: "Aundh",
     code: "05",
-    active: true,
+    active: false,
   },
 ];

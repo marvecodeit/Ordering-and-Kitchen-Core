@@ -16,7 +16,7 @@ export function FormHeader({
 }: FormHeaderProps) {
   return (
     <header className={`mb-8 ${className}`}>
-      {badge != null && <Badge className="mb-4">{badge}</Badge>}
+      {badge != null && <Badge className="mb-4 uppercase">{badge}</Badge>}
 
       <h1
         className="

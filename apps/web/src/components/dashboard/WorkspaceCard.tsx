@@ -1,8 +1,12 @@
+import { ArrowRightIcon } from "@phosphor-icons/react";
+import { Link } from "react-router-dom";
+
 interface WorkspaceCardProps {
   number?: string;
   title: string;
   description?: string;
   status?: string;
+  to?: string;
 }
 
 export function WorkspaceCard({
@@ -10,19 +14,20 @@ export function WorkspaceCard({
   title,
   description = "Coming in a later slice",
   status = "Upcoming",
+  to,
 }: WorkspaceCardProps) {
-  return (
-    <article
-      className="
-        flex items-center gap-4 rounded-md
+  const baseStyles = `
+    flex items-center gap-4 rounded-md
         border border-line/20 bg-cream-50
         p-4 md:gap-6 md:p-6
-      "
-    >
+  `;
+
+  const content = (
+    <>
       <div
         className="
           grid size-12 shrink-0 place-items-center
-          rounded-sm bg-notice-bg
+          rounded-sm bg-plum-600/20
           font-playfair text-lg text-plum-700
           md:size-16 md:text-xl
         "
@@ -45,6 +50,25 @@ export function WorkspaceCard({
       >
         {status}
       </span>
-    </article>
+
+      {to && (
+        <ArrowRightIcon
+          size={20}
+          className="shrink-0 text-plum-700 "
+          aria-hidden="true"
+        />
+      )}
+    </>
   );
+
+  if (to) {
+    return (
+      <Link
+        to={to}
+        className={`${baseStyles} cursor-pointer transition-colors hover:border-plum-700/40 hover:bg-cream-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum-600 `}
+      >
+        {content}
+      </Link>
+    );
+  }
 }

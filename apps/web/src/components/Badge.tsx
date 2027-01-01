@@ -11,11 +11,11 @@ const baseStyles = `
   inline-flex items-center justify-center
   rounded-full px-3 py-1
   text-[10px] font-semibold
-  uppercase tracking-widest
+  tracking-widest
 `;
 
 const variants: Record<BadgeVariant, string> = {
-  default: "bg-notice-bg text-plum-700",
+  default: "bg-plum-700/20 text-plum-700",
   success: "bg-green-100 text-green-800",
   warning: "bg-amber-100 text-amber-800",
   danger: "bg-danger-bg text-danger",

@@ -31,10 +31,3 @@ export interface Cafe {
   code: string;
   active: boolean;
 }
-
-export interface Cafe {
-  id: string;
-  name: string;
-  code: string;
-  active: boolean;
-}
