@@ -87,7 +87,7 @@ function toSession(data: unknown): Session {
     expiresAt,
     user: {
       name: asText(u.name) ?? asText(u.loginId) ?? "Signed in",
-      role: asText(u.role) ?? "",
+      role: (asText(u.role) ?? "") as Session["user"]["role"],
       cafe: nameOf(u.cafe) ?? nameOf(u.outlet),
       station: nameOf(u.station),
     },

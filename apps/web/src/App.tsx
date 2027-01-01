@@ -5,6 +5,8 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { PublicRoute } from "./auth/PublicRoute";
 import { ProtectedRoute } from "./auth/ProtectedRoute";
 import { NotFoundPage } from "./pages/NotFound";
+import { CashierOrderPage } from "./pages/CashierOrderPage";
+import { RoleRoute } from "./auth/RoleRoute";
 
 export function App() {
   return (
@@ -27,6 +29,11 @@ export function App() {
         {/* Protected Routes */}
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<HomePage />} />
+
+          {/* Cashier Routes */}
+          <Route element={<RoleRoute allowedRoles={["Cashier"]} />}>
+            <Route path="/workspace/order" element={<CashierOrderPage />} />
+          </Route>
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />

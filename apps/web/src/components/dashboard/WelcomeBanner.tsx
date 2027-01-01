@@ -22,8 +22,8 @@ export function WelcomeBanner({
         lg:flex-row
       "
     >
-      <div className="flex flex-1 flex-col justify-center p-6 md:p-10">
-        <div className="mb-5 flex items-center justify-between">
+      <div className="flex flex-1 flex-col justify-center px-6 py-5 md:p-10 lg:p-8">
+        <div className="mb-1 flex items-center justify-between text-cream-100">
           <span
             className="
               text-[10px] font-medium uppercase

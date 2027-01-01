@@ -37,3 +37,26 @@
     font: inherit;
   }
 }
+
+@utility border-t-dash-lg {
+  border-top: 1px solid transparent;
+  border-image-source: repeating-linear-gradient(
+    to right,
+    #b59aa9 0px,
+    #b59aa9 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  border-image-slice: 1;
+}
+@utility border-l-dash-lg {
+  border-left: 1px solid transparent;
+  border-image-source: repeating-linear-gradient(
+    to bottom,
+    #b59aa9 0px,
+    #b59aa9 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  border-image-slice: 1;
+}

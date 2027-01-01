@@ -9,27 +9,30 @@ import { WorkspaceCard } from "../components/dashboard/WorkspaceCard";
 import { AccountMenu } from "../components/dashboard/AccountMenu";
 import { CafeSelector } from "../components/dashboard/CafeSelector";
 import { MOCK_CAFES } from "../mocks/cafes.mock";
+import { useCafeSelection } from "../hooks/useCafeSelection";
 
 type DashboardDialog = "account" | "cafe" | null;
 
 export function HomePage() {
   const { session, signOut } = useAuth();
 
-  const [selectedCafe, setSelectedCafe] = useState<string | null>(null);
+  const [activeDialog, setActiveDialog] = useState<DashboardDialog>(null);
 
-  const [activeDialog, setActiveDialog] = useState<DashboardDialog>(
-    null,
-  );
+  const user = session?.user;
 
-  if (!session) return null;
+  const config = user ? DASHBOARD_CONFIG[user.role] : null;
 
-  const { user } = session;
-  const config = DASHBOARD_CONFIG[user.role];
+  const canSelectCafe = !!config?.canSelectCafe && user?.cafe === null;
 
-  const canSelectCafe = config.canSelectCafe && user.cafe === null;
+  const { selectedCafe, currentCafe, selectCafe } = useCafeSelection({
+    cafes: MOCK_CAFES,
+    assignedCafe: user?.cafe ?? null,
+    canSelectCafe,
+  });
 
-  const currentCafe =
-    user.cafe ?? (canSelectCafe ? selectedCafe : null) ?? "All cafes";
+  if (!user || !config) return null;
+
+  const isCashier = user.role === "Cashier";
 
   function closeDialog() {
     setActiveDialog(null);
@@ -40,6 +43,14 @@ export function HomePage() {
     signOut();
   }
 
+  function handleCafeSelection(cafeName: string | null) {
+    const isSuccessful = selectCafe(cafeName);
+
+    if (isSuccessful) {
+      closeDialog();
+    }
+  }
+
   return (
     <DashboardLayout
       header={
@@ -47,7 +58,7 @@ export function HomePage() {
           user={user}
           selectedCafe={currentCafe}
           canSelectCafe={canSelectCafe}
-          onSignOut={signOut}
+          onSignOut={handleSignOut}
           onOpenMenu={() => setActiveDialog("account")}
           onSelectCafe={() => setActiveDialog("cafe")}
         />
@@ -67,7 +78,14 @@ export function HomePage() {
           <span className=" ">Release / 01</span>
         </div>
 
-        <WorkspaceCard title={config.workspaceTitle} />
+        <WorkspaceCard
+          title={config.workspaceTitle}
+          description={
+            isCashier ? "Create and manage customer orders" : undefined
+          }
+          status={isCashier ? "Available" : undefined}
+          to={isCashier ? "/workspace/order" : undefined}
+        />
       </section>
 
       <AccountMenu
@@ -83,7 +101,7 @@ export function HomePage() {
           isOpen={activeDialog === "cafe"}
           cafes={MOCK_CAFES}
           selectedCafe={selectedCafe}
-          onSelect={setSelectedCafe}
+          onSelect={handleCafeSelection}
           onClose={closeDialog}
         />
       )}

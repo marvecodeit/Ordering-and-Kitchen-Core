@@ -8,8 +8,8 @@ interface RolePassProps {
 
 export function RolePass({ user, readOnly = false }: RolePassProps) {
   return (
-    <aside className="flex flex-col justify-center border-t border-dashed border-cream-50/20 bg-plum-700 p-6 lg:w-1/4 lg:min-w-16 lg:border-t-0 lg:border-2 ">
-      <div className="mb-4 flex items-center justify-between text-[10px] uppercase tracking-widest text-cream-100/70 ">
+    <aside className="flex flex-col justify-center border-t-dash-lg border-cream-50/20 bg-plum-700 px-6 py-4 lg:w-1/4 lg:min-w-16 lg:border-t-0 lg:border-l-dash-lg ">
+      <div className="mb-2 flex items-center justify-between text-[10px] uppercase tracking-widest text-cream-100/70 ">
         <span className=" ">Role pass</span>
         <span className=" ">K&C / 01</span>
       </div>

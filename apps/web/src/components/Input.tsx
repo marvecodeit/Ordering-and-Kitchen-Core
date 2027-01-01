@@ -1,14 +1,41 @@
 import { forwardRef, useId, useState } from "react";
-import type { InputHTMLAttributes, Ref } from "react";
+import type { InputHTMLAttributes, ReactNode, Ref } from "react";
 import { PasswordToggle } from "./PasswordToggle";
 
+type InputSize = "sm" | "md" | "lg";
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
   error?: string;
+  hideLabel?: boolean;
+  leadingIcon?: ReactNode;
+  inputSize?: InputSize;
+  inputClassName?: string;
+  noMargin?: boolean;
 }
 
+const baseStyles = `w-full rounded-md border bg-transparent p text-sm text-ink placeholder:text-ink-soft/70 outline-none transition-all duration-200 focus-visible:border-plum-700 focus-visible:ring-1 focus-visible:ring-plum-700 disabled:cursor-not-allowed disabled:opacity-60`;
+
+const sizes: Record<InputSize, string> = {
+  sm: "min-h-9 px-3 py-2",
+  md: "min-h-11 px-3.5 py-2.5",
+  lg: "min-h-[52px] px-3.5 py-3.5",
+};
+
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { label, type = "text", error, id, className = "", autoComplete, ...props },
+  {
+    label,
+    type = "text",
+    error,
+    id,
+    className = "",
+    autoComplete,
+    inputSize = "lg",
+    inputClassName,
+    hideLabel = false,
+    leadingIcon,
+    noMargin = false,
+    ...props
+  },
   ref,
 ) {
   const [showPassword, setShowPassword] = useState(false);
@@ -21,21 +48,43 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
 
   const inputType = isPassword && showPassword ? "text" : type;
 
+  const describeBy = [
+    props["aria-describedby"],
+    error ? `${inputId}-error` : undefined,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <div className={`mb-5 font-inter ${className} `}>
+    <div className={`font-inter ${noMargin ? "" : "mb-5"} ${className} `}>
       <label
         htmlFor={inputId}
-        className="mb-2 block text-sm font-medium text-ink "
+        className={
+          hideLabel ? "sr-only" : "mb-2 block text-sm font-medium text-ink "
+        }
       >
         {label}
       </label>
       <div className="relative ">
+        {leadingIcon && (
+          <span
+            aria-hidden="true"
+            className="
+              pointer-events-none absolute left-3
+              top-1/2 -translate-y-1/2
+              text-ink-soft
+            "
+          >
+            {leadingIcon}
+          </span>
+        )}
+
         <input
           {...props}
           ref={ref}
           id={inputId}
           type={inputType}
-          className={`w-full min-h-[52] rounded-md border bg-transparent px-3.5 py-3.5 text-sm text-ink placeholder:text-ink-soft/70 outline-none transition-all duration-200 focus-visible:border-plum-700 focus-visible:ring-1 focus-visible:ring-plum-700 disabled:cursor-not-allowed disabled:opacity-60 ${isPassword ? "pr-16" : ""} ${error ? "border-danger" : "border-line"} `}
+          className={`${baseStyles} ${sizes[inputSize]} ${leadingIcon ? "pl-10" : ""} ${isPassword ? "pr-16" : ""} ${error ? "border-danger" : "border-line"} ${inputClassName} `}
           autoComplete={
             autoComplete ?? (isPassword ? "current-password" : "username")
           }

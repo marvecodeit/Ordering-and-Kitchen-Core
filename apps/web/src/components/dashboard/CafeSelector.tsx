@@ -22,11 +22,6 @@ export function CafeSelector({
 }: CafeSelectorProps) {
   const titleId = useId();
 
-  function handleSelect(cafe: string | null) {
-    onSelect(cafe);
-    onClose();
-  }
-
   return (
     <Modal isOpen={isOpen} onClose={onClose} titleId={titleId} position="right">
       <div className="flex items-center justify-between gap-3">
@@ -36,12 +31,14 @@ export function CafeSelector({
 
         <Button
           variant="quiet"
-          size='sm'
+          size="sm"
           fullWidth={false}
           onClick={onClose}
-          aria-label='Close cafe selector'
+          aria-label="Close cafe selector"
+          className="py-3 border-plum-700/20 "
         >
-          <XIcon size={20} aria-hidden="true" />
+          Close
+          <XIcon size={20} aria-hidden="true" className="hidden " />
         </Button>
       </div>
 
@@ -49,18 +46,27 @@ export function CafeSelector({
         <span className="text-[10px] uppercase tracking-widest">
           Current view:
         </span>{" "}
-
-        <span className='font-medium'>
-          {selectedCafe ?? 'All cafes'}
-          </span>
+        <span className="font-medium">{selectedCafe ?? "All cafes"}</span>
       </p>
 
       <div className="space-y-1 border-t border-line/20 pt-2">
-        <CafeOption name='All cafes' code="Group" isSelected={selectedCafe === null} onSelect={() => handleSelect(null)} />
+        <CafeOption
+          name="All cafes"
+          code="Group"
+          isSelected={selectedCafe === null}
+          onSelect={() => onSelect(null)}
+        />
 
-          {cafes.map((cafe) => (
-            <CafeOption key={cafe.id} name={cafe.name} code={cafe.code} isActive={cafe.active} isSelected={selectedCafe === cafe.name} onSelect={() => handleSelect(cafe.name)} />
-          ))}
+        {cafes.map((cafe) => (
+          <CafeOption
+            key={cafe.id}
+            name={cafe.name}
+            code={cafe.code}
+            isActive={cafe.active}
+            isSelected={selectedCafe === cafe.name}
+            onSelect={() => onSelect(cafe.name)}
+          />
+        ))}
       </div>
     </Modal>
   );
